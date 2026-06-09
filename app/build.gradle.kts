@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -50,7 +51,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.retrofitCore)
-    implementation(libs.retrofitConverterGson)
+    implementation(libs.retrofitConverterKotlinxSerialization)
+    implementation(libs.kotlinxSerializationJson)
     implementation(libs.okhttpCore)
     implementation(libs.okhttpLoggingInterceptor)
     implementation(libs.material)

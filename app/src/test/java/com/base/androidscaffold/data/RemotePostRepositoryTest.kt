@@ -1,18 +1,20 @@
 package com.base.androidscaffold.data
 
 import com.base.androidscaffold.network.JsonPlaceholderService
+import kotlinx.serialization.json.Json
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import kotlinx.coroutines.runBlocking
+import okhttp3.MediaType.Companion.toMediaType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 
 class RemotePostRepositoryTest {
     @Test
-    fun loadsRemotePostTitleWithRetrofitGsonAndSuspendApi() {
+    fun loadsRemotePostTitleWithRetrofitKotlinxSerializationAndSuspendApi() {
         val server = MockWebServer()
         server.enqueue(
             MockResponse().setBody(
@@ -29,9 +31,12 @@ class RemotePostRepositoryTest {
         server.start()
 
         try {
+            val json = Json {
+                ignoreUnknownKeys = true
+            }
             val retrofit = Retrofit.Builder()
                 .baseUrl(server.url("/"))
-                .addConverterFactory(GsonConverterFactory.create())
+                .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
                 .build()
             val service = retrofit.create(JsonPlaceholderService::class.java)
             val repository = RemotePostRepository(service)

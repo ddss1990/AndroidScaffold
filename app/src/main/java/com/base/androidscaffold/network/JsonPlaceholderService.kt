@@ -1,5 +1,6 @@
 package com.base.androidscaffold.network
 
+import kotlinx.serialization.Serializable
 import retrofit2.http.GET
 
 interface JsonPlaceholderService {
@@ -7,6 +8,7 @@ interface JsonPlaceholderService {
     suspend fun getFeaturedPost(): RemotePostDto
 }
 
+@Serializable
 data class RemotePostDto(
     val userId: Int,
     val id: Int,
