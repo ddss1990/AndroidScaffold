@@ -2,8 +2,9 @@ package com.base.androidscaffold.network
 
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import com.squareup.moshi.Moshi
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.moshi.MoshiConverterFactory
 
 private const val BASE_URL = "https://jsonplaceholder.typicode.com/"
 
@@ -20,10 +21,12 @@ fun createOkHttpClient(): OkHttpClient {
 fun createJsonPlaceholderService(
     okHttpClient: OkHttpClient = createOkHttpClient(),
 ): JsonPlaceholderService {
+    val moshi = Moshi.Builder().build()
+
     return Retrofit.Builder()
         .baseUrl(BASE_URL)
         .client(okHttpClient)
-        .addConverterFactory(GsonConverterFactory.create())
+        .addConverterFactory(MoshiConverterFactory.create(moshi))
         .build()
         .create(JsonPlaceholderService::class.java)
 }

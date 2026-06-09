@@ -1,6 +1,7 @@
 package com.base.androidscaffold.data
 
 import com.base.androidscaffold.network.JsonPlaceholderService
+import com.squareup.moshi.Moshi
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import kotlinx.coroutines.runBlocking
@@ -8,11 +9,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.moshi.MoshiConverterFactory
 
 class RemotePostRepositoryTest {
     @Test
-    fun loadsRemotePostTitleWithRetrofitGsonAndSuspendApi() {
+    fun loadsRemotePostTitleWithRetrofitMoshiCodegenAndSuspendApi() {
         val server = MockWebServer()
         server.enqueue(
             MockResponse().setBody(
@@ -29,9 +30,10 @@ class RemotePostRepositoryTest {
         server.start()
 
         try {
+            val moshi = Moshi.Builder().build()
             val retrofit = Retrofit.Builder()
                 .baseUrl(server.url("/"))
-                .addConverterFactory(GsonConverterFactory.create())
+                .addConverterFactory(MoshiConverterFactory.create(moshi))
                 .build()
             val service = retrofit.create(JsonPlaceholderService::class.java)
             val repository = RemotePostRepository(service)

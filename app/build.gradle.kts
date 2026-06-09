@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -50,12 +51,14 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.retrofitCore)
-    implementation(libs.retrofitConverterGson)
+    implementation(libs.retrofitConverterMoshi)
     implementation(libs.okhttpCore)
     implementation(libs.okhttpLoggingInterceptor)
+    implementation(libs.moshiCore)
     implementation(libs.material)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    ksp(libs.moshiKotlinCodegen)
     testImplementation(libs.okhttpMockwebserver)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.junit)
