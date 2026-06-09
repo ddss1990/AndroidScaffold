@@ -15,7 +15,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.base.androidscaffold.AppLevelViewModel
-import com.base.androidscaffold.MainUiState
 import com.base.androidscaffold.MainViewModel
 import com.base.androidscaffold.R
 import com.base.androidscaffold.navigation.AppDestination

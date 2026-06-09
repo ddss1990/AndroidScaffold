@@ -1,0 +1,54 @@
+package com.base.androidscaffold.data
+
+import com.base.androidscaffold.network.JsonPlaceholderService
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
+class RemotePostRepositoryTest {
+    @Test
+    fun loadsRemotePostTitleWithRetrofitGsonAndSuspendApi() {
+        val server = MockWebServer()
+        server.enqueue(
+            MockResponse().setBody(
+                """
+                {
+                  "userId": 1,
+                  "id": 1,
+                  "title": "Network scaffold title",
+                  "body": "retrofit body"
+                }
+                """.trimIndent(),
+            ),
+        )
+        server.start()
+
+        try {
+            val retrofit = Retrofit.Builder()
+                .baseUrl(server.url("/"))
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+            val service = retrofit.create(JsonPlaceholderService::class.java)
+            val repository = RemotePostRepository(service)
+
+            val result = runBlocking {
+                repository.loadFeaturedPostTitle()
+            }
+
+            assertTrue(result is NetworkResult.Success<*>)
+            assertEquals(
+                "Network scaffold title",
+                (result as NetworkResult.Success<*>).value,
+            )
+            assertEquals("/posts/1", server.takeRequest().path)
+        } finally {
+            server.shutdown()
+        }
+    }
+}
+

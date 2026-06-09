@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.base.androidscaffold.AppLevelViewModel
+import com.base.androidscaffold.DiscoverViewModel
 import com.base.androidscaffold.MainViewModel
 import com.base.androidscaffold.ui.screens.DiscoverScreen
 import com.base.androidscaffold.ui.screens.HomeScreen
@@ -25,6 +26,7 @@ import com.base.androidscaffold.ui.screens.SettingsScreen
 @Composable
 fun AppNavGraph(
     mainViewModel: MainViewModel,
+    discoverViewModel: DiscoverViewModel,
     appLevelViewModel: AppLevelViewModel,
     navController: NavHostController = rememberNavController(),
 ) {
@@ -34,7 +36,7 @@ fun AppNavGraph(
     Scaffold(
         bottomBar = {
             NavigationBar {
-                AppDestination.values().forEach { destination ->
+                AppDestination.entries.forEach { destination ->
                     NavigationBarItem(
                         selected = currentRoute == destination.route,
                         onClick = {
@@ -66,7 +68,10 @@ fun AppNavGraph(
                 )
             }
             composable(AppDestination.Discover.route) {
-                DiscoverScreen(modifier = Modifier.padding(innerPadding))
+                DiscoverScreen(
+                    discoverViewModel = discoverViewModel,
+                    modifier = Modifier.padding(innerPadding),
+                )
             }
             composable(AppDestination.Settings.route) {
                 SettingsScreen(modifier = Modifier.padding(innerPadding))

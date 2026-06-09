@@ -13,6 +13,11 @@ class MainActivity : ComponentActivity() {
             repository = (application as DemoApplication).appContainer.counterRepository,
         )
     }
+    private val discoverViewModel: DiscoverViewModel by viewModels {
+        DiscoverViewModelFactory(
+            featuredPostRepository = (application as DemoApplication).appContainer.featuredPostRepository,
+        )
+    }
     private val appLevelViewModel: AppLevelViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,6 +26,7 @@ class MainActivity : ComponentActivity() {
             AndroidScaffoldTheme {
                 AppNavGraph(
                     mainViewModel = mainViewModel,
+                    discoverViewModel = discoverViewModel,
                     appLevelViewModel = appLevelViewModel,
                 )
             }
