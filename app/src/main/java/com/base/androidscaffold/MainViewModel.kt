@@ -1,7 +1,6 @@
 package com.base.androidscaffold
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.base.androidscaffold.data.CounterRepository
 import kotlinx.coroutines.CoroutineDispatcher
@@ -31,15 +30,3 @@ class MainViewModel(
     }
 }
 
-class MainViewModelFactory(
-    private val repository: CounterRepository,
-    private val dispatcher: CoroutineDispatcher = Dispatchers.Main.immediate,
-) : ViewModelProvider.Factory {
-    @Suppress("UNCHECKED_CAST")
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(MainViewModel::class.java)) {
-            return MainViewModel(repository = repository, loadDispatcher = dispatcher) as T
-        }
-        throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
-    }
-}

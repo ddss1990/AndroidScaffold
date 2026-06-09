@@ -11,12 +11,12 @@ import com.base.androidscaffold.navigation.HOME_NAV_TAG
 import com.base.androidscaffold.navigation.HOME_SCREEN_TAG
 import com.base.androidscaffold.navigation.SETTINGS_NAV_TAG
 import com.base.androidscaffold.navigation.SETTINGS_SCREEN_TAG
+import org.junit.runner.RunWith
 import org.junit.Rule
 import org.junit.Test
-import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
-class MainNavigationSmokeTest {
+class ExampleInstrumentedTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
 

@@ -12,7 +12,7 @@ const val SETTINGS_NAV_TAG = "settings_nav"
 
 enum class AppDestination(
     val route: String,
-    @StringRes val labelRes: Int,
+    @param:StringRes val labelRes: Int,
     val screenTag: String,
     val navTag: String,
 ) {

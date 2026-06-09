@@ -15,10 +15,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.base.androidscaffold.AppLevelViewModel
-import com.base.androidscaffold.MainUiState
 import com.base.androidscaffold.MainViewModel
 import com.base.androidscaffold.R
 import com.base.androidscaffold.navigation.AppDestination
+
+const val HOME_MAIN_STATUS_TAG = "home_main_status"
+const val HOME_APP_STATUS_TAG = "home_app_status"
 
 @Composable
 fun HomeScreen(
@@ -41,6 +43,7 @@ fun HomeScreen(
             style = MaterialTheme.typography.headlineMedium,
         )
         Text(
+            modifier = Modifier.testTag(HOME_MAIN_STATUS_TAG),
             text = stringResource(
                 R.string.main_status,
                 state.title,
@@ -50,6 +53,7 @@ fun HomeScreen(
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(
+            modifier = Modifier.testTag(HOME_APP_STATUS_TAG),
             text = stringResource(
                 R.string.app_level_status,
                 appState.applicationType,

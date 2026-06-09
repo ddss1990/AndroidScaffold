@@ -10,6 +10,7 @@ It is intentionally small: the repository contains the Android Gradle setup, a s
 - Version-catalog-based dependency management
 - Gradle 9.5.0 and Android Gradle Plugin 9.1.1
 - AndroidX, Material, JUnit, and Espresso defaults
+- Koin-based repository and ViewModel injection wired through `DemoApplication`
 
 ## Recommended integration order
 
@@ -91,6 +92,14 @@ Use this repository to test one library change at a time.
 ```
 
 5. Record the result and any caveats before promoting the dependency to a larger codebase.
+
+## Current scaffold integration notes
+
+- `DemoApplication` starts Koin during app startup.
+- `app/src/main/java/com/base/androidscaffold/di/AppModule.kt` holds the minimal DI graph for the repository and ViewModels.
+- `MainActivity` resolves `MainViewModel` and `AppLevelViewModel` through Koin's Compose integration.
+- `app/src/test/java/com/base/androidscaffold/di/AppModuleTest.kt` provides a focused unit test that proves the Koin graph resolves.
+- `app/src/androidTest/java/com/base/androidscaffold/MainActivitySmokeTest.kt` is a Compose smoke test that launches the screen, waits for Koin-backed state, and checks the main buttons still respond.
 
 ## Suggested validation notes
 

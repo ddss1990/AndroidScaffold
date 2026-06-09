@@ -1,19 +1,16 @@
 package com.base.androidscaffold
 
 import android.app.Application
-import com.base.androidscaffold.data.CounterRepository
+import com.base.androidscaffold.di.appModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
 class DemoApplication : Application() {
-    val appContainer: AppContainer by lazy {
-        AppContainer(
-            counterRepository = CounterRepository(
-                title = "Factory + Repository parameter",
-                step = 2,
-            ),
-        )
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@DemoApplication)
+            modules(appModule)
+        }
     }
 }
-
-data class AppContainer(
-    val counterRepository: CounterRepository,
-)

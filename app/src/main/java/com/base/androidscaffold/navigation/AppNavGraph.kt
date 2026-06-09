@@ -16,16 +16,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.base.androidscaffold.AppLevelViewModel
-import com.base.androidscaffold.MainViewModel
 import com.base.androidscaffold.ui.screens.DiscoverScreen
 import com.base.androidscaffold.ui.screens.HomeScreen
 import com.base.androidscaffold.ui.screens.SettingsScreen
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun AppNavGraph(
-    mainViewModel: MainViewModel,
-    appLevelViewModel: AppLevelViewModel,
     navController: NavHostController = rememberNavController(),
 ) {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
@@ -34,7 +31,7 @@ fun AppNavGraph(
     Scaffold(
         bottomBar = {
             NavigationBar {
-                AppDestination.values().forEach { destination ->
+                AppDestination.entries.forEach { destination ->
                     NavigationBarItem(
                         selected = currentRoute == destination.route,
                         onClick = {
@@ -60,8 +57,8 @@ fun AppNavGraph(
         ) {
             composable(AppDestination.Home.route) {
                 HomeScreen(
-                    mainViewModel = mainViewModel,
-                    appLevelViewModel = appLevelViewModel,
+                    mainViewModel = koinViewModel(),
+                    appLevelViewModel = koinViewModel(),
                     modifier = Modifier.padding(innerPadding),
                 )
             }
