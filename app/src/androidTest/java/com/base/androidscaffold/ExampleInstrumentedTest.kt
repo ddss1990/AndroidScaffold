@@ -1,24 +1,36 @@
 package com.base.androidscaffold
 
-import androidx.test.platform.app.InstrumentationRegistry
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-
+import com.base.androidscaffold.navigation.DISCOVER_NAV_TAG
+import com.base.androidscaffold.navigation.DISCOVER_SCREEN_TAG
+import com.base.androidscaffold.navigation.HOME_NAV_TAG
+import com.base.androidscaffold.navigation.HOME_SCREEN_TAG
+import com.base.androidscaffold.navigation.SETTINGS_NAV_TAG
+import com.base.androidscaffold.navigation.SETTINGS_SCREEN_TAG
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-import org.junit.Assert.*
-
-/**
- * Instrumented test, which will execute on an Android device.
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
 @RunWith(AndroidJUnit4::class)
-class ExampleInstrumentedTest {
+class MainNavigationSmokeTest {
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
     @Test
-    fun useAppContext() {
-        // Context of the app under test.
-        val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.base.androidscaffold", appContext.packageName)
+    fun bottomNavigationSwitchesBetweenThreePages() {
+        composeRule.onNodeWithTag(HOME_SCREEN_TAG).assertIsDisplayed()
+
+        composeRule.onNodeWithTag(DISCOVER_NAV_TAG).performClick()
+        composeRule.onNodeWithTag(DISCOVER_SCREEN_TAG).assertIsDisplayed()
+
+        composeRule.onNodeWithTag(SETTINGS_NAV_TAG).performClick()
+        composeRule.onNodeWithTag(SETTINGS_SCREEN_TAG).assertIsDisplayed()
+
+        composeRule.onNodeWithTag(HOME_NAV_TAG).performClick()
+        composeRule.onNodeWithTag(HOME_SCREEN_TAG).assertIsDisplayed()
     }
 }
