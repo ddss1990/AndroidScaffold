@@ -19,7 +19,7 @@ Start with the lowest-level app foundations first, then add UI, dependency injec
 | --- | --- | --- | --- |
 | 1 | Lifecycle + ViewModel + Coroutines/Flow | Establishes the state layer that most app features depend on | `./gradlew :app:testDebugUnitTest` |
 | 2 | Jetpack Compose | Proves the UI stack and build setup early | `./gradlew :app:assembleDebug` |
-| 3 | Koin | Validates dependency injection once UI and state are in place | `./gradlew :app:assembleDebug` |
+| 3 | Hilt | Validates dependency injection once UI and state are in place | `./gradlew :app:assembleDebug` |
 | 4 | Retrofit + OkHttp + converter | Verifies network wiring and serialization | `./gradlew :app:assembleDebug` |
 | 5 | Navigation Compose / Navigator | Confirms screen-to-screen wiring in the Compose stack | `./gradlew :app:assembleDebug` |
 | 6 | Room | Adds local persistence after the core app shell is stable | `./gradlew :app:testDebugUnitTest` |
@@ -35,8 +35,8 @@ Start with the lowest-level app foundations first, then add UI, dependency injec
 - `org.jetbrains.kotlinx:kotlinx-coroutines-core`
 - `androidx.compose:*` via the Compose BOM
 - `androidx.activity:activity-compose`
-- `io.insert-koin:koin-android`
-- `io.insert-koin:koin-androidx-compose`
+- `com.google.dagger:hilt-android`
+- `com.google.dagger:hilt-compiler` via KSP
 - `com.squareup.retrofit2:retrofit`
 - `com.squareup.okhttp3:okhttp`
 - `com.squareup.okhttp3:logging-interceptor`
@@ -105,3 +105,4 @@ Track each library with the same fields so comparisons stay easy:
 - Keep changes small and focused on the library being tested.
 - Prefer catalog updates over hard-coded versions.
 - If plugin resolution fails, check `settings.gradle.kts` first, then the version catalog.
+- With AGP 9 built-in Kotlin, Hilt is configured here via KSP and `android.disallowKotlinSourceSets=false` in `gradle.properties`.

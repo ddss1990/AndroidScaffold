@@ -2,17 +2,20 @@ package com.base.androidscaffold
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 
 data class AppLevelUiState(
     val applicationType: String,
     val eventCount: Int = 0,
 )
 
-class AppLevelViewModel(application: Application) : AndroidViewModel(application) {
+@HiltViewModel
+class AppLevelViewModel @Inject constructor(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(
         AppLevelUiState(
             applicationType = application.javaClass.simpleName,
